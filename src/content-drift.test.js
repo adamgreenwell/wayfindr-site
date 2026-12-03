@@ -241,6 +241,6 @@ test('the published helper release keeps its separate upgrade and verified-origi
   assert.ok(helper, 'expected the separate helper upgrade feature');
   assert.deepEqual(chips(helper[0]), [{ state: 'shipped', label: 'Shipped' }]);
   assert.match(collapse(helper[0]), /Separate root-only host helper upgrades/);
-  assert.match(collapse(section('roadmap')), /0\/100 qualified scenarios/);
+  assert.match(collapse(section('roadmap')), /1\/100 qualified scenarios/);
   assert.match(collapse(section('status')), /1\.4\.5 publishes host helper 0\.11\.0/);
 });
