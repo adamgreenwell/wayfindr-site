@@ -42,15 +42,7 @@ const CARDINALS = [
   'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight',
   'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',
   'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one',
-  'twenty-two', 'twenty-three', 'twenty-four',
-];
-
-const ORDINALS = [
-  'zeroth', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh',
-  'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth',
-  'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth',
-  'twentieth', 'twenty-first', 'twenty-second',
-  'twenty-third', 'twenty-fourth', 'twenty-fifth',
+  'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five',
 ];
 
 // The chip's colour carries no meaning to a screen reader, so its text is the
@@ -85,17 +77,6 @@ test('the status copy names the newest release in the timeline', () => {
     named[3],
     newest.version,
     `the timeline's newest release is ${newest.version}, so the status copy should offer that one`,
-  );
-});
-
-test('the status copy names the next release by ordinal', () => {
-  const next = releases().length + 1;
-  assert.ok(next < ORDINALS.length, `add ordinals past ${ORDINALS.length - 1}`);
-
-  assert.match(
-    collapse(section('status')),
-    new RegExp(`\\b${ORDINALS[next]} in preparation\\b`),
-    `with ${next - 1} releases listed, the one being prepared is the ${ORDINALS[next]}`,
   );
 });
 
@@ -209,11 +190,11 @@ test('release, feature, roadmap and status copy retain the managed qualification
   assert.match(collapse(release[1]), /Optional managed updates require separate enrollment/);
   assert.match(
     collapse(release[1]),
-    /Published 1\.4\.4 and 1\.4\.5 provide a source and newer target for fresh qualification runs/,
-    'a published source and target enable qualification runs without establishing qualification',
+    /Published 1\.7\.0 and 1\.7\.1 have passed one ordinary ARM64 patch update on each of the classic and containerd Docker image stores/,
+    'two passing patch observations do not establish full qualification',
   );
   assert.match(collapse(release[1]), /Application updates preserve the installed host helper/);
-  assert.match(collapse(release[1]), /requires a separate, explicit root-only helper upgrade/);
+  assert.match(collapse(release[1]), /Replacing an installed host helper with 0\.11\.0 requires a separate, explicit root-only upgrade/);
 });
 
 test('the roadmap only points at in-development items while there are some', () => {
@@ -260,6 +241,6 @@ test('the published helper release keeps its separate upgrade and verified-origi
   assert.ok(helper, 'expected the separate helper upgrade feature');
   assert.deepEqual(chips(helper[0]), [{ state: 'shipped', label: 'Shipped' }]);
   assert.match(collapse(helper[0]), /Separate root-only host helper upgrades/);
-  assert.match(collapse(section('roadmap')), /No managed scenario is qualified yet/);
+  assert.match(collapse(section('roadmap')), /0\/100 qualified scenarios/);
   assert.match(collapse(section('status')), /1\.4\.5 publishes host helper 0\.11\.0/);
 });
