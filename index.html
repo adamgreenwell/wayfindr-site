@@ -299,6 +299,39 @@
         <ol class="release-list" aria-label="Wayfindr release timeline">
           <li>
             <div class="release-meta">
+              <a class="release-version" href="https://github.com/adamgreenwell/wayfindr/releases/tag/v1.7.1" target="_blank" rel="noreferrer">1.7.1</a>
+              <time datetime="2026-12-03">3 December 2026</time>
+            </div>
+            <div class="release-body">
+              <h3>Stricter attachment scanning and refreshed dependencies</h3>
+              <p>
+                When ClamAV scanning is enabled, an attachment is clean only
+                after the whole file is sent and one complete clean verdict
+                arrives. Truncated, contradictory or oversized replies and
+                timeouts now follow the scanner-unavailable policy. This patch
+                also refreshes application and development dependencies, fixes
+                long custom rating labels on phones, and keeps the rating
+                template editor inside its site's layout.
+              </p>
+              <p class="release-aside">
+                No operator action required; pull and restart. There are no
+                migrations or configuration changes. Application updates
+                preserve the installed host helper. Replacing an installed
+                host helper with 0.11.0 requires a separate, explicit root-only
+                upgrade on an idle installation. Optional managed updates
+                require separate enrollment and remain under disposable VM
+                qualification, not
+                yet qualified for production use. Published 1.7.0 and 1.7.1
+                have passed one ordinary ARM64 patch update on each of the
+                classic and containerd Docker image stores; the full matrix
+                and independent restore are still open.
+                <a class="text-link" href="https://github.com/adamgreenwell/wayfindr/blob/v1.7.1/CHANGELOG.md" target="_blank" rel="noreferrer">Read the release notes.</a>
+              </p>
+            </div>
+          </li>
+
+          <li>
+            <div class="release-meta">
               <a class="release-version" href="https://github.com/adamgreenwell/wayfindr/releases/tag/v1.7.0" target="_blank" rel="noreferrer">1.7.0</a>
               <time datetime="2026-11-13">13 November 2026</time>
             </div>
@@ -973,16 +1006,18 @@
             <span class="track-label">Next</span>
             <h3>Qualify the managed update path</h3>
             <p>
-              Published 1.4.4 and 1.4.5 provide a source and newer target, with
-              helper 0.11.0 available through a separate host upgrade. Origin
-              trust is checked before maintenance ownership; the configured
-              HTTPS origin must also be trusted by the host helper. Managed
-              updates remain under disposable VM qualification, not yet
-              qualified for production use. No managed scenario is qualified
-              yet. The remaining work covers enrollment, reboot behavior,
-              complete application upgrades, failure and recovery across
-              supported platforms and image stores, and independent restore on
-              a second VM.
+              Published 1.7.0 and 1.7.1 have now passed ordinary patch
+              updates on fresh ARM64 guests using the classic and containerd
+              Docker image stores. Fresh enrollment can install helper 0.11.0
+              directly; replacing an installed helper is a separate host
+              upgrade. Origin trust is checked before maintenance ownership;
+              the configured HTTPS origin must also be trusted by
+              the host helper. Managed updates remain under disposable VM
+              qualification, not yet qualified for production use. The
+              <a class="text-link" href="https://github.com/adamgreenwell/wayfindr/issues/1115" target="_blank" rel="noreferrer">full acceptance matrix</a>
+              remains at 0/100 qualified scenarios: populated data, reboot
+              behavior, failure and recovery, supported platforms and image
+              stores, and independent restore on a second VM still need evidence.
             </p>
             <p>
               Ordinary installations keep their existing update path. Optional
@@ -1033,10 +1068,9 @@
         <div>
           <h2 id="status-title">Past 1.0, in the open, and installable without its author.</h2>
           <p>
-            Wayfindr is young &mdash; twenty-four release milestones since August,
-            with a twenty-fifth in preparation &mdash; but it is not a demo. You
-            can self-host
-            <a class="text-link" href="https://github.com/adamgreenwell/wayfindr/releases/tag/v1.7.0" target="_blank" rel="noreferrer">1.7.0</a>
+            Wayfindr is young &mdash; twenty-five release milestones since August,
+            but it is not a demo. You can self-host
+            <a class="text-link" href="https://github.com/adamgreenwell/wayfindr/releases/tag/v1.7.1" target="_blank" rel="noreferrer">1.7.1</a>
             today, and the support loop it was built around works end to end:
             install the widget, chat with a visitor, request cobrowsing consent,
             and turn the session into a ticket. Email, a searchable help centre,
@@ -1057,9 +1091,11 @@
             Docker execs and origin verification before maintenance ownership.
             Application updates preserve the installed
             helper; replacing it is a separate, explicit root-only upgrade.
-            Optional managed updates remain under disposable VM qualification,
-            not yet qualified for production use; enrollment is not needed to
-            keep using your existing update path.
+            The 1.7.1 patch tightens ClamAV attachment verdicts and refreshes
+            dependencies without migrations or configuration changes. Optional
+            managed updates remain under disposable VM qualification, not yet
+            qualified for production use; enrollment is not needed to keep
+            using your existing update path.
           </p>
           <p class="status-note">
             From 1.0.0 the version number tells you whether an upgrade needs
