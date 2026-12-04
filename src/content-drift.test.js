@@ -42,7 +42,7 @@ const CARDINALS = [
   'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight',
   'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',
   'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one',
-  'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five',
+  'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six',
 ];
 
 // The chip's colour carries no meaning to a screen reader, so its text is the
@@ -63,6 +63,20 @@ test('the status copy counts the same releases the timeline lists', () => {
     new RegExp(`\\b${CARDINALS[count]} release milestones since August\\b`),
     `the timeline lists ${count} release milestones, so the status copy should say "${CARDINALS[count]} release milestones since August"`,
   );
+});
+
+test('the status copy names the next release by ordinal', () => {
+  const next = releases().length + 1;
+  const ordinals = [
+    'zeroth', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth',
+    'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth',
+    'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth',
+    'eighteenth', 'nineteenth', 'twentieth', 'twenty-first',
+    'twenty-second', 'twenty-third', 'twenty-fourth', 'twenty-fifth',
+    'twenty-sixth', 'twenty-seventh',
+  ];
+  assert.ok(next < ordinals.length, `add ordinals past ${ordinals.length - 1}`);
+  assert.match(collapse(section('status')), new RegExp(`\\b${ordinals[next]} in preparation\\b`));
 });
 
 test('the status copy names the newest release in the timeline', () => {
@@ -190,11 +204,11 @@ test('release, feature, roadmap and status copy retain the managed qualification
   assert.match(collapse(release[1]), /Optional managed updates require separate enrollment/);
   assert.match(
     collapse(release[1]),
-    /Published 1\.7\.0 and 1\.7\.1 have passed one ordinary ARM64 patch update on each of the classic and containerd Docker image stores/,
-    'two passing patch observations do not establish full qualification',
+    /Published 1\.7\.1 and 1\.7\.2 provide a source and newer target for fresh qualification runs/,
+    'published source and target do not establish full qualification',
   );
   assert.match(collapse(release[1]), /Application updates preserve the installed host helper/);
-  assert.match(collapse(release[1]), /Replacing an installed host helper with 0\.11\.0 requires a separate, explicit root-only upgrade/);
+  assert.match(collapse(release[1]), /Replacing an installed host helper with 0\.11\.1 requires a separate, explicit root-only upgrade/);
 });
 
 test('the roadmap only points at in-development items while there are some', () => {
@@ -241,6 +255,6 @@ test('the published helper release keeps its separate upgrade and verified-origi
   assert.ok(helper, 'expected the separate helper upgrade feature');
   assert.deepEqual(chips(helper[0]), [{ state: 'shipped', label: 'Shipped' }]);
   assert.match(collapse(helper[0]), /Separate root-only host helper upgrades/);
-  assert.match(collapse(section('roadmap')), /1\/100 qualified scenarios/);
-  assert.match(collapse(section('status')), /1\.4\.5 publishes host helper 0\.11\.0/);
+  assert.match(collapse(section('roadmap')), /11\/100 qualified scenarios/);
+  assert.match(collapse(section('status')), /1\.7\.2 publishes host helper 0\.11\.1/);
 });
