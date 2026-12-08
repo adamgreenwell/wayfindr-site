@@ -43,6 +43,7 @@ const CARDINALS = [
   'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',
   'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one',
   'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six',
+  'twenty-seven', 'twenty-eight',
 ];
 
 // The chip's colour carries no meaning to a screen reader, so its text is the
@@ -73,7 +74,7 @@ test('the status copy names the next release by ordinal', () => {
     'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth',
     'eighteenth', 'nineteenth', 'twentieth', 'twenty-first',
     'twenty-second', 'twenty-third', 'twenty-fourth', 'twenty-fifth',
-    'twenty-sixth', 'twenty-seventh',
+    'twenty-sixth', 'twenty-seventh', 'twenty-eighth', 'twenty-ninth',
   ];
   assert.ok(next < ordinals.length, `add ordinals past ${ordinals.length - 1}`);
   assert.match(collapse(section('status')), new RegExp(`\\b${ordinals[next]} in preparation\\b`));
@@ -197,18 +198,22 @@ test('release, feature, roadmap and status copy retain the managed qualification
   })) {
     assert.match(
       collapse(content),
-      /under disposable VM qualification, not yet qualified for production use/,
+      /under disposable VM qualification(?:, not yet qualified for production use|\. Production qualification is pending\.)/,
       `${name} copy must distinguish published code from completed managed-update qualification`,
     );
   }
   assert.match(collapse(release[1]), /Optional managed updates require separate enrollment/);
+  const writerRecoveryRelease = [...section('releases').matchAll(/<li>[\s\S]*?<\/li>/g)]
+    .find(([entry]) => entry.includes('/releases/tag/v1.7.2"'));
+  assert.ok(writerRecoveryRelease, 'expected the release that published helper 0.11.1');
+  const writerRecoveryNotes = collapse(writerRecoveryRelease[0]);
   assert.match(
-    collapse(release[1]),
+    writerRecoveryNotes,
     /Published 1\.7\.1 and 1\.7\.2 provide a source and newer target for fresh qualification runs/,
     'published source and target do not establish full qualification',
   );
-  assert.match(collapse(release[1]), /Application updates preserve the installed host helper/);
-  assert.match(collapse(release[1]), /Replacing an installed host helper with 0\.11\.1 requires a separate, explicit root-only upgrade/);
+  assert.match(writerRecoveryNotes, /Application updates preserve the installed host helper/);
+  assert.match(writerRecoveryNotes, /Replacing an installed host helper with 0\.11\.1 requires a separate, explicit root-only upgrade/);
 });
 
 test('the roadmap only points at in-development items while there are some', () => {
@@ -255,6 +260,6 @@ test('the published helper release keeps its separate upgrade and verified-origi
   assert.ok(helper, 'expected the separate helper upgrade feature');
   assert.deepEqual(chips(helper[0]), [{ state: 'shipped', label: 'Shipped' }]);
   assert.match(collapse(helper[0]), /Separate root-only host helper upgrades/);
-  assert.match(collapse(section('roadmap')), /11\/100 qualified scenarios/);
+  assert.match(collapse(section('roadmap')), /accepted 86 of 100 cases/);
   assert.match(collapse(section('status')), /1\.7\.2 publishes host helper 0\.11\.1/);
 });
