@@ -43,7 +43,7 @@ const CARDINALS = [
   'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',
   'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one',
   'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six',
-  'twenty-seven', 'twenty-eight',
+  'twenty-seven', 'twenty-eight', 'twenty-nine',
 ];
 
 // The chip's colour carries no meaning to a screen reader, so its text is the
@@ -74,7 +74,7 @@ test('the status copy names the next release by ordinal', () => {
     'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth',
     'eighteenth', 'nineteenth', 'twentieth', 'twenty-first',
     'twenty-second', 'twenty-third', 'twenty-fourth', 'twenty-fifth',
-    'twenty-sixth', 'twenty-seventh', 'twenty-eighth', 'twenty-ninth',
+    'twenty-sixth', 'twenty-seventh', 'twenty-eighth', 'twenty-ninth', 'thirtieth',
   ];
   assert.ok(next < ordinals.length, `add ordinals past ${ordinals.length - 1}`);
   assert.match(collapse(section('status')), new RegExp(`\\b${ordinals[next]} in preparation\\b`));
